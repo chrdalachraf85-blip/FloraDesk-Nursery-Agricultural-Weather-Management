@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --flora-forest: #164b31;
+  --flora-green: #2f6845;
+  --flora-ink: #183d2a;
+  --flora-canvas: #f7f5ee;
+  --flora-surface: #fffefa;
+  --flora-sage: #e6ebdc;
+  --flora-sage-strong: #d7e4cb;
+  --flora-border: #d7d9cc;
+  --flora-muted: #677269;
+  --flora-critical: #d8342f;
+  --flora-critical-bg: #fce7e4;
+}
+
+@theme inline {
+  --color-forest: var(--flora-forest);
+  --color-green: var(--flora-green);
+  --color-ink: var(--flora-ink);
+  --color-canvas: var(--flora-canvas);
+  --color-surface: var(--flora-surface);
+  --color-sage: var(--flora-sage);
+  --color-sage-strong: var(--flora-sage-strong);
+  --color-border: var(--flora-border);
+  --color-muted: var(--flora-muted);
+  --color-critical: var(--flora-critical);
+  --color-critical-bg: var(--flora-critical-bg);
+}
