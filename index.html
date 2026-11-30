@@ -1,15 +1,40 @@
 <!doctype html>
-<html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="/css/style.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraDesk — Gestion de pépinière</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <header class="h-[4rem] bg-forest">
+<body class="min-h-screen bg-canvas text-ink">
+  <header class="flex h-14 items-center justify-between bg-forest px-4 text-white sm:px-6 shadow-sm">
+    <a href="#" class="flex items-center gap-2 text-2xl font-bold"><span class="text-3xl">♧</span>FloraDesk</a>
+    <a href="#dashboard" class="rounded-lg bg-forest px-5 py-2 text-sm font-semibold shadow">Tableau de bord</a>
+    <div class="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm"><span class="text-lg">☁</span> Agadir</div>
+  </header>
 
-    </header>
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 pb-5">
+    <h1 class="mb-2 mt-3 text-3xl font-bold tracking-tight">Gestion de pépinière</h1>
 
-    <script src="js/main.js"></script>
+    <!-- stats placeholders   -->
+    <section aria-label="Cartes de données" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="flex min-h-20 items-center gap-4 rounded-xl border border-border bg-surface/70 px-4">
+        <div class="grid h-12 w-12 place-items-center rounded-lg bg-sage text-2xl text-forest">♧</div>
+        <div><p class="text-sm font-medium">Nombre de références</p><p class="text-3xl font-bold">—</p></div>
+      </div>
+      <div class="flex min-h-20 items-center gap-4 rounded-xl border border-border bg-surface/70 px-4">
+        <div class="grid h-12 w-12 place-items-center rounded-lg bg-sage text-2xl">◇</div>
+        <div><p class="text-sm font-medium">Quantité totale en stock</p><p class="text-3xl font-bold">—</p></div>
+      </div>
+      <div class="flex min-h-20 items-center gap-4 rounded-xl border border-border bg-surface/70 px-4">
+        <div class="grid h-12 w-12 place-items-center rounded-lg bg-sage text-2xl">◉</div>
+        <div><p class="text-sm font-medium">Valeur totale du stock (DH)</p><p class="text-3xl font-bold">— DH</p></div>
+      </div>
+    </section>
+
+    <!-- meteo -->
+   
+  </main>
 </body>
 </html>
