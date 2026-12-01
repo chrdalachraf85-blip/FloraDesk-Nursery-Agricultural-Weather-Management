@@ -3,7 +3,7 @@
 
   container.replaceChildren();
 
-data.forEach((plant, index) => {
+data.forEach((plant) => {
     const article = document.createElement("article");
     article.className = "overflow-hidden rounded-xl border border-border bg-surface";
     article.id = plant.id
@@ -108,8 +108,8 @@ export function popup() {
   const fields = [
       { label: "Nom de la plante", name: "name", type: "text", placeholder: "Basilic grand vert" },
       { label: "Nom scientifique", name: "scientificName", type: "text", placeholder: "Ocimum basilicum" },
-      { label: "Catégorie", name: "category", options: ["Plante d’intérieur", "Plante d’extérieur", "Arbuste", "Fleur"] },
-      { label: "Exposition", name: "exposition", options: ["Plein soleil", "Mi-ombre", "Ombre"] },
+      { label: "Catégorie", name: "category", options: ["Arbre fruitier", "Aromatique", "Plante d'intérieur", "Plante ornementale", "Succulente"] },
+      { label: "Exposition", name: "exposition", options: ["Lumière indirecte", "Mi-ombre", "Ombre", "Plein soleil"] },
       { label: "Quantité en stock", name: "quantity", type: "number", placeholder: "0", min: "0" },
       { label: "Prix unitaire (DH)", name: "price", type: "number", placeholder: "0", min: "0", step: "0.5" },
     ];
