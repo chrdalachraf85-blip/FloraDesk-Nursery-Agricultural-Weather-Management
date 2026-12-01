@@ -3,10 +3,10 @@
 
   container.replaceChildren();
 
-data.forEach(plant => {
+data.forEach((plant, index) => {
     const article = document.createElement("article");
     article.className = "overflow-hidden rounded-xl border border-border bg-surface";
-
+    article.id = plant.id
     const image = document.createElement("img");
     image.className = "h-36 w-full object-cover";
     image.src = plant.image;
@@ -46,6 +46,25 @@ data.forEach(plant => {
     details.appendChild(price);
 
     content.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "mt-4 flex flex-col gap-2 sm:flex-row";
+
+    const modifyButton = document.createElement("button");
+    modifyButton.type = "button";
+    modifyButton.id = `modify-${plant.id}`;
+    modifyButton.textContent = "Modifier";
+    modifyButton.className = "rounded-lg border border-forest px-4 py-2 font-semibold text-forest hover:bg-sage";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.id = `delete-${plant.id}`;
+    deleteButton.textContent = "Supprimer";
+    deleteButton.className = "rounded-lg bg-critical px-4 py-2 font-semibold text-white hover:opacity-90";
+
+    actions.append(modifyButton, deleteButton);
+    content.appendChild(actions);
+
     article.appendChild(content);
     container.append(article);
 });
@@ -82,16 +101,17 @@ export function popup() {
 
   const form = document.createElement("form");
   form.className = "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6";
-
+  form.id = "form"
+  form.novalidate = true
   const fields = [
-    { label: "Nom de la plante", name: "name", type: "text", placeholder: "Basilic grand vert" },
-    { label: "Nom scientifique", name: "scientificName", type: "text", placeholder: "Ocimum basilicum" },
-    { label: "Catégorie", name: "category", options: ["Plante d’intérieur", "Plante d’extérieur", "Arbuste", "Fleur"] },
-    { label: "Exposition", name: "exposition", options: ["Plein soleil", "Mi-ombre", "Ombre"] },
-    { label: "Quantité en stock", name: "quantity", type: "number", placeholder: "0" },
-    { label: "Prix unitaire (DH)", name: "price", type: "number", placeholder: "0", step: "0.01" },
-  ];
-
+      { label: "Nom de la plante", name: "name", type: "text", placeholder: "Basilic grand vert" },
+      { label: "Nom scientifique", name: "scientificName", type: "text", placeholder: "Ocimum basilicum" },
+      { label: "Catégorie", name: "category", options: ["Plante d’intérieur", "Plante d’extérieur", "Arbuste", "Fleur"] },
+      { label: "Exposition", name: "exposition", options: ["Plein soleil", "Mi-ombre", "Ombre"] },
+      { label: "Quantité en stock", name: "quantity", type: "number", placeholder: "0", min: "0" },
+      { label: "Prix unitaire (DH)", name: "price", type: "number", placeholder: "0", min: "0", step: "0.5" },
+    ];
+    
   for (const field of fields) {
     const label = document.createElement("label");
     label.className = "flex flex-col gap-2 text-sm font-semibold sm:text-base";
@@ -110,13 +130,19 @@ export function popup() {
       control = document.createElement("input");
       control.type = field.type;
       control.placeholder = field.placeholder;
+      if (field.min) control.min = field.min;
       if (field.step) control.step = field.step;
     }
 
     control.name = field.name;
-    control.required = true;
-    control.className = "w-full rounded-xl border border-[#cfc8b8] bg-white px-4 py-3 font-normal outline-none focus:border-[#047857]";
+    control.className = "w-full rounded-xl border  bg-white px-4 py-3 font-normal outline-none focus:border-[#047857]";
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "hidden text-xs font-normal text-red-600";
+    errorMessage.textContent = "Veuillez remplir ce champ.";
+    errorMessage.id = `${field.name}-error`;
+    control.setAttribute("aria-describedby", errorMessage.id);
     label.append(control);
+    label.append(errorMessage);
     form.append(label);
   }
 
@@ -125,6 +151,7 @@ export function popup() {
 
   const cancelButton = document.createElement("button");
   cancelButton.type = "button";
+  cancelButton.id = "ajouter";
   cancelButton.className = "rounded-xl border border-[#047857] px-6 py-3 font-semibold hover:bg-[#e9eddf]";
   cancelButton.textContent = "Annuler";
   cancelButton.addEventListener("click", () => overlay.remove());
@@ -137,12 +164,13 @@ export function popup() {
   footer.append(cancelButton, saveButton);
 
   const status = document.createElement("p");
+  status.id ="valid-msg"
   status.className = "mt-4 text-right text-sm";
   status.setAttribute("aria-live", "polite");
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //   form.addEventListener("submit", (event) => {
 //     event.preventDefault();
-//     status.textContent = "Plante enregistrée.";
+//     
 //   });
 
   form.append(footer);
