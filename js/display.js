@@ -51,14 +51,16 @@ data.forEach((plant, index) => {
     actions.className = "mt-4 flex flex-col gap-2 sm:flex-row";
 
     const modifyButton = document.createElement("button");
+    modifyButton.dataset.action = "modify";
     modifyButton.type = "button";
-    modifyButton.id = `modify-${plant.id}`;
+    modifyButton.id = plant.id;
     modifyButton.textContent = "Modifier";
     modifyButton.className = "rounded-lg border border-forest px-4 py-2 font-semibold text-forest hover:bg-sage";
-
+    
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.id = `delete-${plant.id}`;
+    deleteButton.dataset.action = "delete";
+    deleteButton.id = plant.id;
     deleteButton.textContent = "Supprimer";
     deleteButton.className = "rounded-lg bg-critical px-4 py-2 font-semibold text-white hover:opacity-90";
 
