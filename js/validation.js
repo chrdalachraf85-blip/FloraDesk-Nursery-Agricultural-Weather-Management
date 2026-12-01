@@ -18,9 +18,9 @@ const validation = [
   { id: "price", message: "Veuillez saisir un prix supérieur ou égal à 0." },
 ];
 
-let firstError = null;
 document.querySelector("#form").addEventListener("submit", (e) => {
-  e.preventDefault();
+    e.preventDefault();
+    let firstError = null;
     let obj = {}
   validation.forEach(({ id, message, regex }) => {
     const input = document.querySelector(`[name=${id}]`);
