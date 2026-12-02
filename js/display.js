@@ -58,6 +58,7 @@ data.forEach((plant) => {
     modifyButton.className = "rounded-lg border border-forest px-4 py-2 font-semibold text-forest hover:bg-sage";
     
     const deleteButton = document.createElement("button");
+    deleteButton.dataset.action = "delete";
     deleteButton.type = "button";
     deleteButton.dataset.action = "delete";
     deleteButton.id = plant.id;
@@ -69,7 +70,11 @@ data.forEach((plant) => {
 
     article.appendChild(content);
     container.append(article);
-});
+  });
+  
+    document.getElementById("ns").textContent = data.length
+    document.getElementById("ts").textContent = data.reduce((acc,e) =>e.quantity + acc,0)
+    document.getElementById("dh").textContent = data.reduce((acc,e) =>e.price + acc,0)
 }
 export function popup() {
   document.getElementById("plant-popup")?.remove();
@@ -180,3 +185,62 @@ export function popup() {
   overlay.append(dialog);
   document.body.append(overlay);
 }
+
+
+
+export function dltpopup(onConfirm = () => {}) {
+
+  const overlay = document.createElement("div");
+  overlay.id = "delete-popup";
+  overlay.className = "fixed inset-0 z-50 grid place-items-center bg-black/45 p-4";
+
+  const dialog = document.createElement("section");
+  dialog.className = "w-full max-w-sm rounded-2xl border border-stone-200 bg-[#fffefa] p-6 text-center text-[#183522] shadow-xl";
+  dialog.setAttribute("role", "alertdialog");
+  dialog.setAttribute("aria-modal", "true");
+  dialog.setAttribute("aria-labelledby", "delete-popup-title");
+
+  const icon = document.createElement("div");
+  icon.className = "mb-3 text-4xl leading-none text-red-700";
+  icon.textContent = "🗑";
+
+  const title = document.createElement("h2");
+  title.id = "delete-popup-title";
+  title.textContent = "Supprimer cette plante ?";
+  title.className = "mb-2 font-serif text-xl font-bold leading-tight sm:text-2xl";
+
+  const message = document.createElement("p");
+  message.textContent = "Cette action est définitive.";
+  message.className = "mb-6 font-serif text-base text-stone-700";
+
+  const buttons = document.createElement("div");
+  buttons.className = "flex gap-3";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "Annuler";
+  cancelButton.className = "min-w-0 flex-1 rounded-lg border border-stone-400 px-2 py-2 font-serif font-semibold text-[#183522] hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500";
+  cancelButton.addEventListener("click", () => overlay.remove());
+
+  const confirmButton = document.createElement("button");
+  confirmButton.type = "button";
+  confirmButton.id = "finaldelete"
+  confirmButton.textContent = "Supprimer";
+  confirmButton.className = "min-w-0 flex-1 rounded-lg bg-red-700 px-2 py-2 font-serif font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700";
+  confirmButton.addEventListener("click", () => {overlay.remove()});
+  cancelButton.addEventListener("click",()=>{overlay.remove()})
+
+  buttons.append(cancelButton, confirmButton);
+  dialog.append(icon, title, message, buttons);
+  overlay.append(dialog);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) overlay.remove();
+  });
+  document.body.append(overlay);
+  // cancelButton.focus();
+}
+
+
+
+
+

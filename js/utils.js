@@ -1,5 +1,6 @@
 import { display, popup } from "./display.js";
 import { validate } from "./validation.js";
+import { plants } from "./main.js";
 export function prefilledit(data){
     
     const arr = ["name","scientificName","category","exposition","quantity","price"]
@@ -20,4 +21,8 @@ export function editdb(btn,plants){
     document.getElementById("plant-popup-title").textContent =`Modify ${slected.name}`
     prefilledit(slected)
     validate((obj)=> {plants[index] = {...slected,...obj} ; display(plants)})
+}
+export function deleteplant(idd){
+    const nondeletedplant = plants.filter((e)=> e.id != idd)
+    return nondeletedplant
 }
