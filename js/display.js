@@ -224,6 +224,7 @@ export function dltpopup(onConfirm = () => {}) {
 
   const confirmButton = document.createElement("button");
   confirmButton.type = "button";
+  confirmButton.id = "finaldelete"
   confirmButton.textContent = "Supprimer";
   confirmButton.className = "min-w-0 flex-1 rounded-lg bg-red-700 px-2 py-2 font-serif font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700";
   confirmButton.addEventListener("click", () => {overlay.remove()});

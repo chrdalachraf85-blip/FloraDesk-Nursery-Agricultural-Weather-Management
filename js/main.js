@@ -12,7 +12,6 @@ display(plants);
 document.getElementById("addbtn").addEventListener("click", () => {
     popup();
     validate((obj)=> {obj.id = `plt-${Date.now()}` ;plants.push(obj) ; display(plants) ;
-
 })
 });
 document.getElementById("conatiner").addEventListener("click",(e)=>{
@@ -29,8 +28,5 @@ document.getElementById("conatiner").addEventListener("click",(e)=>{
     const btndelete = e.target.closest("button[data-action=delete]")
     if(!btndelete)return
     dltpopup()
-    
-    plants = deleteplant(btndelete.id,plants)
-    display(deleteplant(btndelete.id))
-    
+    document.getElementById("finaldelete").addEventListener('click',() => {plants = deleteplant(btndelete.id,plants) ; display(deleteplant(btndelete.id))})
 })
