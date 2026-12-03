@@ -5,7 +5,7 @@
 
 data.forEach((plant) => {
     const article = document.createElement("article");
-    article.className = "overflow-hidden rounded-xl border border-border bg-surface";
+    article.className = "relative overflow-hidden rounded-xl border border-border bg-surface";
     article.id = plant.id
     const image = document.createElement("img");
     image.className = "h-36 w-full object-cover";
@@ -48,7 +48,7 @@ data.forEach((plant) => {
     content.appendChild(details);
 
     const actions = document.createElement("div");
-    actions.className = "mt-4 flex flex-col gap-2 sm:flex-row";
+    actions.className = "mt-4 flex flex-row items-center gap-2";
 
     const modifyButton = document.createElement("button");
     modifyButton.dataset.action = "modify";
@@ -65,7 +65,13 @@ data.forEach((plant) => {
     deleteButton.textContent = "Supprimer";
     deleteButton.className = "rounded-lg bg-critical px-4 py-2 font-semibold text-white hover:opacity-90";
 
-    actions.append(modifyButton, deleteButton);
+    const stockBadge = document.createElement("span");
+    stockBadge.textContent = "Stock critique";
+    stockBadge.className = "absolute left-3 top-3 rounded-full border-2 border-red-400 bg-red-50 px-4 py-1 text-sm font-semibold text-red-600";
+    stockBadge.setAttribute("hidden", "");
+    if(plant.quantity <= 3)stockBadge.hidden = false 
+
+    actions.append(modifyButton, deleteButton, stockBadge);
     content.appendChild(actions);
 
     article.appendChild(content);

@@ -51,7 +51,7 @@ export function validate(Onvalid) {
     const eventName = input.tagName === "SELECT" ? "change" : "input";
 
     input.addEventListener(eventName, () => validateField(rule));
-    input.addEventListener("blur", () => validateField(rule));
+    // input.addEventListener("blur", () => validateField(rule));
   });
 
   // submit errors
