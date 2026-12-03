@@ -71,6 +71,7 @@ data.forEach((plant) => {
     stockBadge.setAttribute("hidden", "");
     if(plant.quantity <= 3)stockBadge.hidden = false 
 
+    
     actions.append(modifyButton, deleteButton, stockBadge);
     content.appendChild(actions);
 
