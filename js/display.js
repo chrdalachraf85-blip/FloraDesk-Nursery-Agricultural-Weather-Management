@@ -65,7 +65,11 @@ data.forEach((plant) => {
     deleteButton.textContent = "Supprimer";
     deleteButton.className = "rounded-lg bg-critical px-4 py-2 font-semibold text-white hover:opacity-90";
 
-
+    const stockBadge = document.createElement("span");
+    stockBadge.textContent = "Stock critique";
+    stockBadge.className = "absolute left-3 top-3 rounded-full border-2 border-red-400 bg-red-50 px-4 py-1 text-sm font-semibold text-red-600";
+    stockBadge.setAttribute("hidden", "");
+    if(plant.quantity <= 3)stockBadge.hidden = false 
 
     actions.append(modifyButton, deleteButton, stockBadge);
     content.appendChild(actions);
