@@ -71,6 +71,7 @@ data.forEach((plant) => {
     stockBadge.setAttribute("hidden", "");
     if(plant.quantity <= 3)stockBadge.hidden = false 
 
+
     actions.append(modifyButton, deleteButton, stockBadge);
     content.appendChild(actions);
 
@@ -247,6 +248,74 @@ export function dltpopup(onConfirm = () => {}) {
 }
 
 
+
+
+export function loading(){
+  document.getElementById("weather-error-panel")?.remove();
+
+  const weatherData = document.getElementById("weather-data");
+  if (weatherData) weatherData.hidden = false;
+  document.getElementById("temp").textContent = "… °C";
+  document.getElementById("wind").textContent = "… km/h";
+  document.getElementById("Précipitations").textContent = "… mm";
+  document.getElementById("weatherlogo").textContent = "⏳";
+  document.getElementById("advice").textContent = "Chargement de la météo…";
+}
+
+
+
+
+export function errorweather(error){
+    const weatherData = document.getElementById("weather-data");
+    if (!weatherData) return;
+
+    const errorContainer = document.createElement("div");
+    errorContainer.setAttribute("role", "alert");
+    errorContainer.className = "flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-200 bg-red-50/60 px-6 py-5 rounded-b-xl";
+    errorContainer.id = "weather-error-panel";
+
+    const copyGroup = document.createElement("div");
+    copyGroup.className = "flex items-center gap-3.5 text-center sm:text-left";
+
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.className = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 text-lg font-bold";
+    icon.textContent = "!";
+
+    const copy = document.createElement("div");
+    const title = document.createElement("p");
+    title.className = "text-sm font-semibold text-gray-900";
+    title.textContent = error.message
+
+    copy.append(title);
+    copyGroup.append(icon, copy);
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.id = "retry-weather-btn";
+    retryButton.className = "inline-flex shrink-0 items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 shadow-xs transition hover:bg-red-50 hover:border-red-300 focus:outline-none focus:ring-2 focus:ring-red-500/20 cursor-pointer";
+
+    const retryIcon = document.createElement("span");
+    retryIcon.setAttribute("aria-hidden", "true");
+    retryIcon.className = "text-base leading-none";
+    retryIcon.textContent = "↻";
+    retryButton.append(retryIcon, "Réessayer");
+    console.log(error.e);
+    
+    if (error.status === 404 || error.status >= 500 || error.status === 429) {
+      
+      errorContainer.append(copyGroup,retryButton);
+    }else {
+      errorContainer.appendChild(copyGroup);
+    }
+
+    weatherData.hidden = true;
+    weatherData.after(errorContainer);
+
+   retryButton.addEventListener("click", () => {
+    document.getElementById("search-weather")?.requestSubmit();
+  });
+}
 
 
 

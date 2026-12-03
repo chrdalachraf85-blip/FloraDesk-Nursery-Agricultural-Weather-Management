@@ -1,6 +1,8 @@
-import { display, popup } from "./display.js";
+import { display, popup,errorweather,loading } from "./display.js";
 import { validate } from "./validation.js";
 import { plants } from "./main.js";
+import { getcordinates,getweather } from "./api.js";
+// import { WEATHER_CODES } from "../data/data.js";
 export function prefilledit(data){
     
     const arr = ["name","scientificName","category","exposition","quantity","price"]
@@ -26,3 +28,48 @@ export function deleteplant(idd){
     const nondeletedplant = plants.filter((e)=> e.id != idd)
     return nondeletedplant
 }
+
+export async function refreshweather(cityInput,WEATHER_CODES){
+    try {
+        loading()
+        const geo = await getcordinates(cityInput);
+        const { latitude, longitude } = geo.results[0];
+        const weather = await getweather(latitude, longitude);
+        updatewheather(weather,WEATHER_CODES)
+    } catch (error) {
+        errorweather(error)
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+async function updatewheather(weather,WEATHER_CODES){
+
+    const wcode = weather.current.weather_code
+    document.getElementById("temp").textContent =`${weather.current.temperature_2m} °C` 
+    document.getElementById("wind").textContent =`${weather.current.wind_speed_10m} km/h` 
+    document.getElementById("Précipitations").textContent =`${weather.current.precipitation} mm` 
+    console.log(wcode);
+    document.getElementById("weatherlogo").textContent = WEATHER_CODES[wcode].icon
+    
+    const advice = document.getElementById("advice")
+    const rain = weather.current.precipitation 
+
+    function advicefill(rain){
+        if (rain >= 5) advice.textContent = "No need to water today";
+        if (rain > 0) advice.textContent = "Light rain expected: check the soil before watering";
+        advice.textContent = "No rain expected: water if the soil is dry";
+    }
+    advicefill(rain)
+}
+
+
+
