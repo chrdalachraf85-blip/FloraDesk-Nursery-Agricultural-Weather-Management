@@ -89,7 +89,7 @@ export function display(filtredplants) {
 
     document.getElementById("ns").textContent = data.length
     document.getElementById("ts").textContent = data.reduce((acc,e) =>e.quantity + acc,0)
-    document.getElementById("dh").textContent = data.reduce((acc,e) =>(e.price +e.quantity) +  acc,0)
+    document.getElementById("dh").textContent = data.reduce((acc,e) =>(e.price * e.quantity) +  acc,0)
 }
 
 
