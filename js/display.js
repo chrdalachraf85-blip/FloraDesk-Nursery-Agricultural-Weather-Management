@@ -1,16 +1,24 @@
-﻿export function display(data) {
-  const container = document.querySelector("#plant-cards");
+﻿import {filtering } from "./utils.js";
 
+
+export function display(filtredplants) {
+  const container = document.querySelector("#plant-cards");
   container.replaceChildren();
 
-data.forEach((plant) => {
-    const article = document.createElement("article");
+  const data = filtering(filtredplants);
+  if(data.length === 0 )displayempty()
+
+
+
+
+  for(let i = 0 ; i < Math.min(data.length, 12); i++){
+     const article = document.createElement("article");
     article.className = "relative overflow-hidden rounded-xl border border-border bg-surface";
-    article.id = plant.id
+    article.id = data[i].id
     const image = document.createElement("img");
     image.className = "h-36 w-full object-cover";
-    image.src = plant.image;
-    image.alt = plant.name;
+    image.src = data[i].image;
+    image.alt = data[i].name;
     article.appendChild(image);
 
     const content = document.createElement("div");
@@ -18,31 +26,31 @@ data.forEach((plant) => {
 
     const title = document.createElement("h3");
     title.className = "font-bold";
-    title.textContent = plant.name;
+    title.textContent = data[i].name;
     content.appendChild(title);
 
     const scientificName = document.createElement("p");
     scientificName.className = "text-xs italic text-muted";
-    scientificName.textContent = plant.scientificName;
+    scientificName.textContent = data[i].scientificName;
     content.appendChild(scientificName);
 
     const details = document.createElement("ul");
     details.className = "mt-4 space-y-1 text-xs text-muted";
 
     const category = document.createElement("li");
-    category.textContent = `Catégorie : ${plant.category}`;
+    category.textContent = `Catégorie : ${data[i].category}`;
     details.appendChild(category);
 
     const exposure = document.createElement("li");
-    exposure.textContent = `Exposition : ${plant.exposition}`;
+    exposure.textContent = `Exposition : ${data[i].exposition}`;
     details.appendChild(exposure);
 
     const quantity = document.createElement("li");
-    quantity.textContent = `Quantité : ${plant.quantity}`;
+    quantity.textContent = `Quantité : ${data[i].quantity}`;
     details.appendChild(quantity);
 
     const price = document.createElement("li");
-    price.textContent = `Prix unitaire : ${plant.price} DH`;
+    price.textContent = `Prix unitaire : ${data[i].price} DH`;
     details.appendChild(price);
 
     content.appendChild(details);
@@ -53,7 +61,7 @@ data.forEach((plant) => {
     const modifyButton = document.createElement("button");
     modifyButton.dataset.action = "modify";
     modifyButton.type = "button";
-    modifyButton.id = plant.id;
+    modifyButton.id = data[i].id;
     modifyButton.textContent = "Modifier";
     modifyButton.className = "rounded-lg border border-forest px-4 py-2 font-semibold text-forest hover:bg-sage";
     
@@ -61,7 +69,7 @@ data.forEach((plant) => {
     deleteButton.dataset.action = "delete";
     deleteButton.type = "button";
     deleteButton.dataset.action = "delete";
-    deleteButton.id = plant.id;
+    deleteButton.id = data[i].id;
     deleteButton.textContent = "Supprimer";
     deleteButton.className = "rounded-lg bg-critical px-4 py-2 font-semibold text-white hover:opacity-90";
 
@@ -69,7 +77,7 @@ data.forEach((plant) => {
     stockBadge.textContent = "Stock critique";
     stockBadge.className = "absolute left-3 top-3 rounded-full border-2 border-red-400 bg-red-50 px-4 py-1 text-sm font-semibold text-red-600";
     stockBadge.setAttribute("hidden", "");
-    if(plant.quantity <= 3)stockBadge.hidden = false 
+    if(data[i].quantity <= 3)stockBadge.hidden = false 
 
 
     actions.append(modifyButton, deleteButton, stockBadge);
@@ -77,12 +85,21 @@ data.forEach((plant) => {
 
     article.appendChild(content);
     container.append(article);
-  });
-  
+  }
+
     document.getElementById("ns").textContent = data.length
     document.getElementById("ts").textContent = data.reduce((acc,e) =>e.quantity + acc,0)
     document.getElementById("dh").textContent = data.reduce((acc,e) =>e.price + acc,0)
 }
+
+
+
+
+
+
+
+
+
 export function popup() {
   document.getElementById("plant-popup")?.remove();
 
@@ -181,11 +198,6 @@ export function popup() {
   status.id ="valid-msg"
   status.className = "mt-4 text-right text-sm";
   status.setAttribute("aria-live", "polite");
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//   form.addEventListener("submit", (event) => {
-//     event.preventDefault();
-//     
-//   });
 
   form.append(footer);
   dialog.append(header, form, status);
@@ -195,7 +207,10 @@ export function popup() {
 
 
 
-export function dltpopup(onConfirm = () => {}) {
+
+
+
+export function dltpopup() {
 
   const overlay = document.createElement("div");
   overlay.id = "delete-popup";
@@ -244,7 +259,6 @@ export function dltpopup(onConfirm = () => {}) {
     if (e.target === overlay) overlay.remove();
   });
   document.body.append(overlay);
-  // cancelButton.focus();
 }
 
 
@@ -261,6 +275,7 @@ export function loading(){
   document.getElementById("weatherlogo").textContent = "⏳";
   document.getElementById("advice").textContent = "Chargement de la météo…";
 }
+
 
 
 
@@ -285,7 +300,9 @@ export function errorweather(error){
     const copy = document.createElement("div");
     const title = document.createElement("p");
     title.className = "text-sm font-semibold text-gray-900";
-    title.textContent = error.message
+    title.textContent = error?.name === "TypeError"
+      ? "Impossible de contacter le service météo. Vérifiez votre connexion internet."
+      : error?.message || "Une erreur météo est survenue. Veuillez réessayer.";
 
     copy.append(title);
     copyGroup.append(icon, copy);
@@ -303,7 +320,6 @@ export function errorweather(error){
     console.log(error.e);
     
     if (error.status === 404 || error.status >= 500 || error.status === 429) {
-      
       errorContainer.append(copyGroup,retryButton);
     }else {
       errorContainer.appendChild(copyGroup);
@@ -318,4 +334,11 @@ export function errorweather(error){
 }
 
 
+export function displayempty(){
+  const container = document.querySelector("#plant-cards");
+  const message = document.createElement("p");
+  message.className = "col-span-full rounded-xl border border-border bg-surface p-6 text-center text-muted";
+  message.textContent = "Aucune plante trouvée.";
+  container.append(message);
+}
 
