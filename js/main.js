@@ -35,6 +35,7 @@ const searchForm = document.getElementById("search-weather")
 const cityInput = document.getElementById("weather-city")
 searchForm.addEventListener("submit",async (e)=>{
     e.preventDefault()
+    if(cityInput.value === "")return
     const value = cityInput.value
    refreshweather(value,WEATHER_CODES)
 })    
