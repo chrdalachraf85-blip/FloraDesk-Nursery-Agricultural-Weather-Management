@@ -1,3 +1,4 @@
+//validation in real time 
 export function validate(Onvalid) {
   const form = document.querySelector("#form");
 
@@ -23,7 +24,7 @@ export function validate(Onvalid) {
       message: "Veuillez saisir un prix supérieur ou égal à 0.",
     },
   ];
-
+  //validation on one field
   function validateField(rule) {
     const input = form.querySelector(`[name="${rule.id}"]`);
     const error = form.querySelector(`#${rule.id}-error`);

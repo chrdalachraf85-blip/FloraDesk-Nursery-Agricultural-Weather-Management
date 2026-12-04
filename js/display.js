@@ -1,6 +1,15 @@
-﻿export function display(data) {
+﻿import {filtering } from "./utils.js";
+
+
+export function display(filtredplants) {
   const container = document.querySelector("#plant-cards");
   container.replaceChildren();
+
+  const data = filtering(filtredplants);
+  if(data.length === 0 )displayempty()
+
+
+
 
   for(let i = 0 ; i < Math.min(data.length, 12); i++){
      const article = document.createElement("article");
@@ -82,6 +91,15 @@
     document.getElementById("ts").textContent = data.reduce((acc,e) =>e.quantity + acc,0)
     document.getElementById("dh").textContent = data.reduce((acc,e) =>e.price + acc,0)
 }
+
+
+
+
+
+
+
+
+
 export function popup() {
   document.getElementById("plant-popup")?.remove();
 
@@ -180,17 +198,15 @@ export function popup() {
   status.id ="valid-msg"
   status.className = "mt-4 text-right text-sm";
   status.setAttribute("aria-live", "polite");
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//   form.addEventListener("submit", (event) => {
-//     event.preventDefault();
-//     
-//   });
 
   form.append(footer);
   dialog.append(header, form, status);
   overlay.append(dialog);
   document.body.append(overlay);
 }
+
+
+
 
 
 
@@ -243,7 +259,6 @@ export function dltpopup() {
     if (e.target === overlay) overlay.remove();
   });
   document.body.append(overlay);
-  // cancelButton.focus();
 }
 
 
@@ -260,6 +275,7 @@ export function loading(){
   document.getElementById("weatherlogo").textContent = "⏳";
   document.getElementById("advice").textContent = "Chargement de la météo…";
 }
+
 
 
 
@@ -284,7 +300,9 @@ export function errorweather(error){
     const copy = document.createElement("div");
     const title = document.createElement("p");
     title.className = "text-sm font-semibold text-gray-900";
-    title.textContent = error.message
+    title.textContent = error?.name === "TypeError"
+      ? "Impossible de contacter le service météo. Vérifiez votre connexion internet."
+      : error?.message || "Une erreur météo est survenue. Veuillez réessayer.";
 
     copy.append(title);
     copyGroup.append(icon, copy);
@@ -302,7 +320,6 @@ export function errorweather(error){
     console.log(error.e);
     
     if (error.status === 404 || error.status >= 500 || error.status === 429) {
-      
       errorContainer.append(copyGroup,retryButton);
     }else {
       errorContainer.appendChild(copyGroup);
@@ -317,4 +334,11 @@ export function errorweather(error){
 }
 
 
+export function displayempty(){
+  const container = document.querySelector("#plant-cards");
+  const message = document.createElement("p");
+  message.className = "col-span-full rounded-xl border border-border bg-surface p-6 text-center text-muted";
+  message.textContent = "Aucune plante trouvée.";
+  container.append(message);
+}
 
