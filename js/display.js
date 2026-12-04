@@ -77,7 +77,7 @@ export function display(filtredplants) {
     stockBadge.textContent = "Stock critique";
     stockBadge.className = "absolute left-3 top-3 rounded-full border-2 border-red-400 bg-red-50 px-4 py-1 text-sm font-semibold text-red-600";
     stockBadge.setAttribute("hidden", "");
-    if(data[i].quantity <= 3)stockBadge.hidden = false 
+    if(data[i].quantity <= 5)stockBadge.hidden = false 
 
 
     actions.append(modifyButton, deleteButton, stockBadge);
@@ -89,7 +89,7 @@ export function display(filtredplants) {
 
     document.getElementById("ns").textContent = data.length
     document.getElementById("ts").textContent = data.reduce((acc,e) =>e.quantity + acc,0)
-    document.getElementById("dh").textContent = data.reduce((acc,e) =>e.price + acc,0)
+    document.getElementById("dh").textContent = data.reduce((acc,e) =>(e.price +e.quantity) +  acc,0)
 }
 
 
@@ -139,7 +139,7 @@ export function popup() {
       { label: "Nom scientifique", name: "scientificName", type: "text", placeholder: "Ocimum basilicum" },
       { label: "Catégorie", name: "category", options: ["Arbre fruitier", "Aromatique", "Plante d'intérieur", "Plante ornementale", "Succulente"] },
       { label: "Exposition", name: "exposition", options: ["Lumière indirecte", "Mi-ombre", "Ombre", "Plein soleil"] },
-      { label: "Quantité en stock", name: "quantity", type: "number", placeholder: "0", min: "0" },
+      { label: "Quantité en stock", name: "quantity", type: "number", placeholder: "0", min: "0" ,max:100},
       { label: "Prix unitaire (DH)", name: "price", type: "number", placeholder: "0", min: "0", step: "0.5" },
     ];
     

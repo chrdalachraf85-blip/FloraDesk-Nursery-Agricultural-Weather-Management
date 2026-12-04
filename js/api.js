@@ -1,6 +1,6 @@
 //fetching the plants from the json
 export async function  getplants(){
-    const res = await fetch("data/plants.json")
+    const res = await fetch("/data/plants.json")
     if(!res.ok) throw new Error ("Impossible de charger l’inventaire des plantes.")
     const response = await res.json();
     return response.plants
